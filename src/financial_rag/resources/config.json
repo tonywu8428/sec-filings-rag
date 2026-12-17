@@ -1,0 +1,21 @@
+{
+  "version": "chinese_rag_v3",
+  "runtime_lock_path": "ollama.lock",
+  "model": "qwen3:4b-instruct",
+  "expected_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "tokenizer": "tokenizer.json",
+  "temperature": 0.0,
+  "seed": 42,
+  "think": false,
+  "num_ctx": 8192,
+  "final_output_cap": 512,
+  "wrapper_tokens": 8,
+  "max_query_characters": 1500,
+  "translation_attempts": 2,
+  "retrieval_method": "preserved_v13_source_preparation",
+  "reader_prompt_version": "zh_reader_v1",
+  "automatic_promotion": false,
+  "source_schema_guarantees_semantics": false,
+  "translation_repair_policy": "one_original_question_only_retry_after_validation_failure",
+  "translation_script_constraint": "non_Han_pattern_not_English_or_semantic_certificate"
+}
