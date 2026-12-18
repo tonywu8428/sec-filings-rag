@@ -2,9 +2,13 @@
 
 [繁體中文](README.zh-TW.md) · [Offline demo](src/financial_rag/resources/demo.html) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
 
-A local question-answering system for 20 SEC filings and earnings releases from AMD, Broadcom, Intel and NVIDIA. It accepts questions in English or Chinese and uses Qwen3 4B through Ollama.
+Local question answering in English and Chinese over 20 SEC documents from four semiconductor companies. The CLI and Python interface share a pipeline. Replay checks model requests and source offsets before using saved responses.
 
-The project compares a BM25 baseline with a retrieval pipeline that filters by issuer and fiscal period and preserves table headers. Each retrieved passage links back to its filing. The evaluation includes the questions, model outputs, reviewer decisions and source offsets.
+## Architecture
+
+![Fixed passages and structure-aware retrieval share a Qwen3 reader](docs/images/pipeline.svg)
+
+The baseline retrieves five overlapping passages. The structure-aware pipeline packs evidence within a token budget. Fast mode skipped 44 draft requests across 48 structure-aware cases. Replay matched every final reader request without generating new answers. [Pipeline diagram and implementation](docs/architecture.md)
 
 ## Example
 
@@ -25,10 +29,7 @@ The figures reconcile to 1,290 + 2,474 − 957 = 2,807. This is a manual check o
 
 Each language uses the same 24 questions. A pass requires a complete, correct answer and adequate citations where required.
 
-| Retrieval pipeline | Chinese questions | English questions |
-|---|---:|---:|
-| BM25, top five 400-word passages | 10/24 | 11/24 |
-| Structure-aware BM25, issuer and period filters with table handling | 15/24 | 17/24 |
+![Joint passes per 24 questions. Chinese 10 to 15, English 11 to 17.](docs/images/results.svg)
 
 Both pipelines used the same reader. Two separate reviews used models from the same family. Disagreements stayed in the denominator. The comparison covers the full pipelines on these four issuers. See [scoring and limitations](docs/evaluation.md) for the review procedure, language compliance and known errors.
 
