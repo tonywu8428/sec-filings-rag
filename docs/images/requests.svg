@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="243" viewBox="0 0 880 243" font-family="Arial, PingFang TC, sans-serif" role="img"><title>Replay request counts by stage. 54 translations and 96 final readers in both runs. Drafts fell from 48 to 4.</title>
+<rect width="880" height="243" rx="12" fill="#f6f8fa"/>
+<text x="26" y="36" font-size="23" font-weight="700" text-anchor="start" fill="#122f40">Recorded requests by stage</text>
+<text x="850" y="35" font-size="17" font-weight="400" text-anchor="end" fill="#465f71">96 cases  /  replay</text>
+<text x="26" y="86" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Original</text>
+<rect x="130" y="60" width="170.1" height="40" rx="0" fill="#516f8c"/>
+<text x="215.05" y="87" font-size="20" font-weight="600" text-anchor="middle" fill="white">54</text>
+<rect x="300.1" y="60" width="151.2" height="40" rx="0" fill="#a14d16"/>
+<text x="375.70000000000005" y="87" font-size="20" font-weight="600" text-anchor="middle" fill="white">48</text>
+<rect x="451.3" y="60" width="302.4" height="40" rx="0" fill="#007263"/>
+<text x="602.5" y="87" font-size="20" font-weight="600" text-anchor="middle" fill="white">96</text>
+<text x="847" y="88" font-size="23" font-weight="700" text-anchor="end" fill="#122f40">198</text>
+<text x="26" y="148" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Fast</text>
+<rect x="130" y="122" width="170.1" height="40" rx="0" fill="#516f8c"/>
+<text x="215.05" y="149" font-size="20" font-weight="600" text-anchor="middle" fill="white">54</text>
+<rect x="300.1" y="122" width="12.6" height="40" rx="0" fill="#a14d16"/>
+<text x="306.1" y="178" font-size="17" font-weight="600" text-anchor="middle" fill="#984409">4</text>
+<rect x="312.70000000000005" y="122" width="302.4" height="40" rx="0" fill="#007263"/>
+<text x="463.90000000000003" y="149" font-size="20" font-weight="600" text-anchor="middle" fill="white">96</text>
+<text x="847" y="150" font-size="23" font-weight="700" text-anchor="end" fill="#122f40">154</text>
+<rect x="26" y="203" width="16" height="16" rx="3" fill="#516f8c"/>
+<text x="52" y="217" font-size="18" font-weight="500" text-anchor="start" fill="#122f40">Translation</text>
+<rect x="301" y="203" width="16" height="16" rx="3" fill="#a14d16"/>
+<text x="327" y="217" font-size="18" font-weight="500" text-anchor="start" fill="#122f40">Draft</text>
+<rect x="576" y="203" width="16" height="16" rx="3" fill="#007263"/>
+<text x="602" y="217" font-size="18" font-weight="500" text-anchor="start" fill="#122f40">Final reader</text>
+</svg>

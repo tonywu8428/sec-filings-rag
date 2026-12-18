@@ -10,26 +10,34 @@ Local question answering in English and Chinese over 20 SEC documents from four 
 
 The baseline retrieves five overlapping passages. The structure-aware pipeline packs evidence within a token budget. Fast mode skipped 44 draft requests across 48 structure-aware cases. Replay matched every final reader request without generating new answers. [Pipeline diagram and implementation](docs/architecture.md)
 
-## Example
+## Intel’s quarterly and year-to-date results
+
+A Chinese question asked for Intel’s operating income in Q2 and the first half of 2026. The baseline mixed Intel Products with Intel Foundry. The structure-aware context included the period headers and consolidated row from the [10-Q](https://www.sec.gov/Archives/edgar/data/50863/000005086326000157/intc-20260627.htm).
+
+![Chinese answers for Intel Q2 and H1. Segment figures +4,800 and −4,526 vs consolidated +1,796 and −1,340 million USD.](docs/images/intel.svg)
+
+With the English question, the same row was available but the model reported a first-half profit of $254 million. Intel reported a loss of $1,340 million. [Evidence and offsets](docs/evaluation.md#intel-r3-r007)
+
+<details>
+<summary>Offline demo · NVIDIA warranty liabilities</summary>
 
 > NVIDIA 2026 財年的產品保固負債，在期初、當期新增、當期使用與期末各是多少百萬美元？
 
-The [FY2026 10-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm) reports three years side by side. The answer below uses the column for the year ended January 25, 2026.
+The [FY2026 10-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm) reports three years side by side. The highlighted figures use the column for the year ended January 25, 2026.
 
-| Product warranty liabilities | USD millions |
-|---|---:|
-| Opening balance | 1,290 |
-| Additions | 2,474 |
-| Utilization | (957) |
-| Closing balance | 2,807 |
+![FY2026 warranty liability in USD millions. Opening 1,290 plus 2,474 less 957 yields 2,807.](docs/images/warranty.svg)
 
-The figures reconcile to 1,290 + 2,474 − 957 = 2,807. This is a manual check on the recorded answer. The [demo](src/financial_rag/resources/demo.html) includes the original response and selected source excerpts for this and three other examples. Download the HTML and open it locally.
+The [demo](src/financial_rag/resources/demo.html) includes the original response and selected source excerpts for this and three other examples. Download the HTML and open it locally.
+
+</details>
 
 ## Results
 
 Each language uses the same 24 questions. A pass requires a complete, correct answer and adequate citations where required.
 
 ![Joint passes per 24 questions. Chinese 10 to 15, English 11 to 17.](docs/images/results.svg)
+
+Of the questions that the baseline missed, the structure-aware pipeline passed six in Chinese and seven in English. It also missed one baseline pass in each language. [Paired outcomes](docs/evaluation.md#paired-outcomes)
 
 Both pipelines used the same reader. Two separate reviews used models from the same family. Disagreements stayed in the denominator. The comparison covers the full pipelines on these four issuers. See [scoring and limitations](docs/evaluation.md) for the review procedure, language compliance and known errors.
 

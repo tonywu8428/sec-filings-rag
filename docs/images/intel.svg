@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="365" viewBox="0 0 880 365" font-family="Arial, PingFang TC, sans-serif" role="img"><title>Chinese answers for Intel Q2 and H1. Segment figures +4,800 and −4,526 vs consolidated +1,796 and −1,340 million USD.</title>
+<rect width="880" height="365" rx="12" fill="#f6f8fa"/>
+<text x="26" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#122f40">Intel  /  Operating income (loss)</text>
+<text x="854" y="35" font-size="17" font-weight="500" text-anchor="end" fill="#465f71">R3-R007   ·   Chinese   /   USD millions</text>
+<rect x="22" y="56" width="409" height="252" rx="9" fill="#fff"/>
+<rect x="22" y="56" width="409" height="5" rx="2" fill="#984409"/>
+<text x="40" y="94" font-size="21" font-weight="700" text-anchor="start" fill="#984409">BM25 baseline</text>
+<text x="40" y="124" font-size="18" font-weight="400" text-anchor="start" fill="#465f71">Segment figures</text>
+<rect x="40" y="143" width="373" height="1" rx="0" fill="#d5dfe4"/>
+<text x="40" y="173" font-size="17" font-weight="400" text-anchor="start" fill="#465f71">Q2 2026</text>
+<text x="40" y="201" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Intel Products</text>
+<text x="413" y="192" font-size="29" font-weight="700" text-anchor="end" fill="#984409">+4,800</text>
+<rect x="40" y="220" width="373" height="1" rx="0" fill="#d5dfe4"/>
+<text x="40" y="250" font-size="17" font-weight="400" text-anchor="start" fill="#465f71">H1 2026</text>
+<text x="40" y="278" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Intel Foundry</text>
+<text x="413" y="269" font-size="29" font-weight="700" text-anchor="end" fill="#984409">−4,526</text>
+<rect x="449" y="56" width="409" height="252" rx="9" fill="#fff"/>
+<rect x="449" y="56" width="409" height="5" rx="2" fill="#007263"/>
+<text x="467" y="94" font-size="21" font-weight="700" text-anchor="start" fill="#007263">Structure-aware BM25</text>
+<text x="467" y="124" font-size="18" font-weight="400" text-anchor="start" fill="#465f71">Consolidated statement</text>
+<rect x="467" y="143" width="373" height="1" rx="0" fill="#d5dfe4"/>
+<text x="467" y="173" font-size="17" font-weight="400" text-anchor="start" fill="#465f71">Q2 2026</text>
+<text x="467" y="201" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Intel consolidated</text>
+<text x="840" y="192" font-size="29" font-weight="700" text-anchor="end" fill="#007263">+1,796</text>
+<rect x="467" y="220" width="373" height="1" rx="0" fill="#d5dfe4"/>
+<text x="467" y="250" font-size="17" font-weight="400" text-anchor="start" fill="#465f71">H1 2026</text>
+<text x="467" y="278" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Intel consolidated</text>
+<text x="840" y="269" font-size="29" font-weight="700" text-anchor="end" fill="#007263">−1,340</text>
+<text x="26" y="343" font-size="19" font-weight="500" text-anchor="start" fill="#122f40">Both values must cover the same company. The reporting period changes.</text>
+</svg>

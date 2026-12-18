@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="284" viewBox="0 0 880 284" font-family="Arial, PingFang TC, sans-serif" role="img"><title>Both, structured only, baseline only, neither. Chinese 9, 6, 1, 8. English 10, 7, 1, 6.</title>
+<rect width="880" height="284" rx="12" fill="#f6f8fa"/>
+<text x="26" y="36" font-size="23" font-weight="700" text-anchor="start" fill="#122f40">Paired outcomes</text>
+<text x="850" y="35" font-size="17" font-weight="400" text-anchor="end" fill="#465f71">One square per question</text>
+<text x="25" y="88" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">Chinese</text>
+<rect x="130" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="160" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="190" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="220" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="250" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="280" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="310" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="340" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="370" y="66" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="400" y="66" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="430" y="66" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="460" y="66" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="490" y="66" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="520" y="66" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="550" y="66" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="580" y="66" width="26" height="28" rx="4" fill="#984409"/>
+<rect x="610" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="640" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="670" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="700" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="730" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="760" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="790" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="820" y="66" width="26" height="28" rx="4" fill="#cbd6df"/>
+<text x="23" y="230" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">ZH   9</text>
+<text x="237" y="230" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">ZH   6</text>
+<text x="451" y="230" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">ZH   1</text>
+<text x="665" y="230" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">ZH   8</text>
+<text x="25" y="144" font-size="19" font-weight="600" text-anchor="start" fill="#122f40">English</text>
+<rect x="130" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="160" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="190" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="220" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="250" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="280" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="310" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="340" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="370" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="400" y="122" width="26" height="28" rx="4" fill="#516f8c"/>
+<rect x="430" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="460" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="490" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="520" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="550" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="580" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="610" y="122" width="26" height="28" rx="4" fill="#007263"/>
+<rect x="640" y="122" width="26" height="28" rx="4" fill="#984409"/>
+<rect x="670" y="122" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="700" y="122" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="730" y="122" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="760" y="122" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="790" y="122" width="26" height="28" rx="4" fill="#cbd6df"/>
+<rect x="820" y="122" width="26" height="28" rx="4" fill="#cbd6df"/>
+<text x="23" y="262" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">EN   10</text>
+<text x="237" y="262" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">EN   7</text>
+<text x="451" y="262" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">EN   1</text>
+<text x="665" y="262" font-size="18" font-weight="600" text-anchor="start" fill="#122f40">EN   6</text>
+<rect x="23" y="182" width="16" height="16" rx="3" fill="#516f8c"/>
+<text x="47" y="196" font-size="17" font-weight="600" text-anchor="start" fill="#122f40">Both pass</text>
+<rect x="237" y="182" width="16" height="16" rx="3" fill="#007263"/>
+<text x="261" y="196" font-size="17" font-weight="600" text-anchor="start" fill="#122f40">Structured only</text>
+<rect x="451" y="182" width="16" height="16" rx="3" fill="#984409"/>
+<text x="475" y="196" font-size="17" font-weight="600" text-anchor="start" fill="#122f40">Baseline only</text>
+<rect x="665" y="182" width="16" height="16" rx="3" fill="#cbd6df"/>
+<text x="689" y="196" font-size="17" font-weight="600" text-anchor="start" fill="#122f40">Neither passes</text>
+</svg>

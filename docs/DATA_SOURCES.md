@@ -2,6 +2,8 @@
 
 The [MIT license](../LICENSE) covers original project code. It grants no rights to third-party materials. The companies listed below supplied the disclosures archived by the SEC. This project does not claim ownership of those disclosures, model weights or tokenizer assets.
 
+The SEC’s [webmaster FAQ](https://www.sec.gov/files/about/webmaster-faq.htm) permits reuse of public EDGAR filing content. This repository uses filing text and financial facts, without SEC site artwork. The FAQ does not govern separately sourced software or models.
+
 The [manifest](../src/financial_rag/resources/documents.jsonl) records each accession number, source URL, cleaning limitations and SHA-256 hashes. Full HTML and normalized filings stay on the user's machine. Follow the [SEC access guidelines](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) when fetching files.
 
 The [offline viewer](../src/financial_rag/resources/demo.html) includes four short excerpts (1,026 characters of normalized text in total) for checking answers. Table headings and spacing are simplified for display. Expand the source range for the exact text. Offsets are zero-based and exclude the end position. The [review exercise](review.md) repeats selected examples. Evaluation records include model responses, reference facts and reviewer judgments that can also quote source language. Check applicable terms before redistributing these materials.

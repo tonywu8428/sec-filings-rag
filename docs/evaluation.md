@@ -10,6 +10,32 @@ The original study ran 120 episodes. This export keeps 24 questions × two langu
 
 Count a raw answer only when content is correct and citations are supported. For unanswerable cases a citation label of not applicable also qualifies. Unresolved answers stay in the denominator. Review language adherence separately. Although English questions yielded 17/24 joint passes for Structure-aware BM25, only 8/24 outputs followed the requested Traditional Chinese language instruction.
 
+## Paired outcomes
+
+![Joint passes by pair, Chinese 9 both, 6 structure-aware only, 1 baseline only, 8 neither. English 10, 7, 1, 6.](images/pairs.svg)
+
+Each row is grouped by outcome. The columns do not align question IDs across languages. A non-pass includes unresolved judgments.
+
+| Question language | Structure-aware only | Baseline only |
+|---|---|---|
+| Chinese | N006, R001, R007, X003, X005, X006 | N009 |
+| English | N003, N009, N023, R001, X003, X005, X006 | X001 |
+
+To inspect the two regressions, filter the review file for `R3-N009` in Chinese or `R3-X001` in English. Each language compares the same 24 questions. No additional questions are counted here.
+
+### Intel R3-R007
+
+The Chinese baseline answer combines two different segments. In the [Q2 filing](https://www.sec.gov/Archives/edgar/data/50863/000005086326000157/intc-20260627.htm), the $4.8 billion quarterly profit refers to Intel Products and the $4,526 million six-month loss to Intel Foundry. Neither represents consolidated operating income.
+
+| Context in the archived trace | Normalized 10-Q character range, end exclusive |
+|---|---|
+| Baseline (Chinese), Intel Products discussion | 125712–128051 |
+| Baseline (Chinese), Intel Foundry table | 129645–131923 |
+| Structure-aware (both languages), consolidated title and period headings | 13560–13614, 13615–13663, 13664–13787 |
+| Structure-aware (both languages), operating income (loss) | 14336–14424 |
+
+The Chinese structure-aware answer cites the [earnings release](https://www.sec.gov/Archives/edgar/data/50863/000005086326000155/q226earningsrelease.htm) for the quarter and the 10-Q for the half year. The English answer gets the quarter right but gives +254 instead of −1,340 for the half year, in millions of dollars. The traces show what the model received. They cannot establish which passage determined its answer.
+
 ## Failure analysis
 
 * **Missing context.** In R3-R001 the Chinese baseline failed to identify two wafer suppliers. A negative claim based on missing passages can overstate what the full filing says. Inspect both methods in the review file.
@@ -35,6 +61,10 @@ A second timed run of the installed CLI returned the same employee count in 42.7
 The remaining time includes initialization, retrieval, transport and unloading. This single observation is not a service guarantee. In the earlier R3 study, 24 English questions with no cached calls had median elapsed times of 26.9 seconds for BM25 and 78.1 seconds for Structure-aware BM25. The Chinese runs mixed fresh and cached stages, so their medians do not estimate fresh CLI latency. A useful next experiment is to measure how often a shorter context preserves the evidence and the answer.
 
 ### Draft cost
+
+![Request breakdown. Draft requests fall from 48 to 4 with 54 translation requests and 96 final readers.](images/requests.svg)
+
+The 44 omitted draft stages reduce the archived request count by 22.2%. The paired replay verifies request identity and evidence order. It does not time live inference.
 
 The original reader never sees the draft text. The draft affects the space available for passages during packing. [Fast mode](architecture.md#draft-scheduling) skips that call when there is enough room. Removing the call unconditionally changed the selected evidence in two archived cases.
 
