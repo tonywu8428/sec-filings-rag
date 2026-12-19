@@ -17,7 +17,8 @@ def prompt_tokens(query, packets, tokenizer, wrapper_tokens=8):
 def select_safe_packets(
     query, packets, tokenizer, max_prompt_tokens=7400, wrapper_tokens=8
 ):
-    if prompt_tokens(query, [], tokenizer, wrapper_tokens) > max_prompt_tokens:
+    expected = prompt_tokens(query, [], tokenizer, wrapper_tokens)
+    if expected > max_prompt_tokens:
         raise ValueError("question and instructions alone exceed prompt budget")
     chosen = set()
     groups = {}
@@ -25,8 +26,11 @@ def select_safe_packets(
         groups.setdefault(tuple(packet.get("query_bucket", ["*", "*"])), []).append(i)
 
     def try_add(i):
+        nonlocal expected
         trial = [packets[j] for j in sorted(chosen | {i})]
-        if prompt_tokens(query, trial, tokenizer, wrapper_tokens) <= max_prompt_tokens:
+        tokens = prompt_tokens(query, trial, tokenizer, wrapper_tokens)
+        if tokens <= max_prompt_tokens:
+            expected = tokens
             chosen.add(i)
             return True
         return False
@@ -40,12 +44,11 @@ def select_safe_packets(
         if i not in chosen:
             try_add(i)
     selected = [p for i, p in enumerate(packets) if i in chosen]
-    expected = prompt_tokens(query, selected, tokenizer, wrapper_tokens)
     return selected, {
         "expected_prompt_tokens": expected,
-        "original_prompt_tokens": prompt_tokens(
-            query, packets, tokenizer, wrapper_tokens
-        ),
+        "original_prompt_tokens": expected
+        if len(selected) == len(packets)
+        else prompt_tokens(query, packets, tokenizer, wrapper_tokens),
         "selected_indexes": sorted(chosen),
         "omitted_indexes": [i for i in range(len(packets)) if i not in chosen],
         "missing_query_buckets": [

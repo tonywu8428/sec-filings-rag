@@ -127,6 +127,8 @@ def direct_needs(query):
 
 
 class ScopedFinancialSource(SourcePreparation):
+    retriever_type = PeriodPlannedRetriever
+
     def __init__(self, root, tokenizer, documents=None):
         super().__init__(root, tokenizer, documents)
         self.locator = GuardedTableLocator(self.documents)
@@ -175,11 +177,11 @@ class ScopedFinancialSource(SourcePreparation):
                 for y in years
             )
         }
-        if not chosen:
+        if not chosen or len(chosen) == len(self.documents):
             return self.retriever
         key = tuple(sorted(chosen))
         if key not in self.scoped_cache:
-            self.scoped_cache[key] = PeriodPlannedRetriever(
+            self.scoped_cache[key] = self.retriever_type(
                 [c for c in self.chunks if c["document_id"] in chosen], chosen
             )
         return self.scoped_cache[key]

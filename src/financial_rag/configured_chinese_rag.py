@@ -157,6 +157,12 @@ class ConfiguredChineseRAG:
             )
         else:
             d = self.source.draft(search)
+            if not d["context"]:
+                return control(
+                    "提供的文件中找不到相關段落。",
+                    "empty_retrieval",
+                    status="no_evidence",
+                )
             immutable_json(out / "draft_input.json", d)
             # The draft only occupies space in the packing prompt. The reader
             # gets the actual evidence, never the draft text.
@@ -185,16 +191,20 @@ class ConfiguredChineseRAG:
             - self.config["wrapper_tokens"]
             - self.config["final_output_cap"]
         )
-        while True:
+        while packets:
             prompt = chinese_prompt(question, en, packets)
             if (
                 len(self.runtime.tokenizer.encode(prompt, add_special_tokens=False).ids)
                 <= budget
             ):
                 break
-            if not packets:
-                raise ValueError("query_contract_over_budget")
             omitted.append(packets.pop()["document_id"])
+        else:
+            return control(
+                "沒有可放入回答的完整證據，請縮短問題或縮小範圍。",
+                "empty_reader_context",
+                status="no_evidence",
+            )
         immutable_json(
             out / "reader_input.json",
             {"prompt": prompt, "context": packets, "omitted": omitted},

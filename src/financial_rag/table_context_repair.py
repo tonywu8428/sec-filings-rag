@@ -204,15 +204,19 @@ def select_revision_packets(
             + wrapper
         )
 
-    if count([]) > maximum:
+    expected = count([])
+    if expected > maximum:
         raise ValueError("draft/question alone exceeds budget")
     chosen, groups = set(), {}
     for i, p in enumerate(packets):
         groups.setdefault(tuple(p.get("query_bucket", ["*", "*"])), []).append(i)
 
     def add(i):
+        nonlocal expected
         selected = [packets[j] for j in sorted(chosen | {i})]
-        if count(selected) <= maximum:
+        tokens = count(selected)
+        if tokens <= maximum:
+            expected = tokens
             chosen.add(i)
             return True
         return False
@@ -226,7 +230,7 @@ def select_revision_packets(
             add(i)
     result = [p for i, p in enumerate(packets) if i in chosen]
     return result, {
-        "expected_prompt_tokens": count(result),
+        "expected_prompt_tokens": expected,
         "omitted_indexes": [i for i in range(len(packets)) if i not in chosen],
         "missing_query_buckets": [
             list(k) for k, idx in groups.items() if not chosen.intersection(idx)

@@ -46,10 +46,12 @@ def save_result(out, result):
 class SourcePreparation:
     """Exact preserved V13 source preparation, relocated without benchmark IO."""
 
+    retriever_type = PlannedRetriever
+
     def __init__(self, root, tokenizer, documents=None):
         self.documents = load_documents(Path(root)) if documents is None else documents
         self.tokenizer = tokenizer
-        self.retriever = PlannedRetriever(
+        self.retriever = self.retriever_type(
             [c for d in self.documents.values() for c in structural_chunks(d)],
             self.documents,
         )

@@ -123,10 +123,9 @@ class PlannedRetriever:
         self.lexical = RoutedBM25Retriever(
             base, documents, metadata=False, routing=False
         )
-        self.scoper = RoutedBM25Retriever(base, documents, metadata=False, routing=True)
 
     def plan(self, query):
-        issuers = self.scoper.scope(query)
+        issuers = self.lexical.scope(query)
         terms = canonical_query(query).split()
         quarters = sorted(set(terms) & {"q1", "q2", "q3", "q4"})
         dates = date_targets(query)

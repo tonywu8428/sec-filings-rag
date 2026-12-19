@@ -61,18 +61,13 @@ class EndpointPlannedRetriever(PeriodPlannedRetriever):
 
 
 class FacetedFinancialSource(ScopedFinancialSource):
+    retriever_type = EndpointPlannedRetriever
+
     def scoped_retriever(self, query):
         scope_query = query
         if re.search(r"remaining performance obligations?", query, re.I):
             scope_query = re.sub(r"\bexpect(?:ed)?\b", "", query, flags=re.I)
-        base = super().scoped_retriever(scope_query)
-        key = ("endpoints",) + tuple(sorted(base.documents))
-        if key not in self.scoped_cache:
-            self.scoped_cache[key] = EndpointPlannedRetriever(
-                [c for c in self.chunks if c["document_id"] in base.documents],
-                base.documents,
-            )
-        return self.scoped_cache[key]
+        return super().scoped_retriever(scope_query)
 
     def comparative_annual(self, query):
         target = intent(query)

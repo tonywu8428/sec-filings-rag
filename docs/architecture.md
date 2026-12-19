@@ -64,3 +64,9 @@ In an exploratory comparison on all 48 archived Structure-aware BM25 cases, unco
 ## Archived identifiers
 
 The CLI accepts `structured` and `structured-fast`. They map to `g6h` and `g6h-fast` internally. The historical names remain valid for older commands and archived records. The baseline is `bm25`.
+
+## Index lifetime and empty results
+
+A structured pipeline builds one full-corpus BM25 index. The query planner reads issuer aliases from the same retriever. Fiscal-period subsets get their own cached index keyed by document IDs so that document frequencies remain specific to that subset. The cache lives for the lifetime of a pipeline. Reuse the Python object for repeated queries, since each CLI invocation starts a new process.
+
+If retrieval returns no usable packets or none fit the final prompt, the pipeline returns `no_evidence` without calling the final reader. Earlier stages such as translation may already have run.
